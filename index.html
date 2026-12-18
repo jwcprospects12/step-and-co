@@ -1,442 +1,216 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 <head>
-<!-- Consent Mode default state (must load before GTM) -->
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('consent', 'default', {
-  'analytics_storage': 'denied',
-  'ad_storage': 'denied',
-  'ad_user_data': 'denied',
-  'ad_personalization': 'denied',
-  'wait_for_update': 500
-});
-</script>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-M6R773H4');</script>
-<!-- End Google Tag Manager -->
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Step & Co | Trusted Builders & Roofers in Bromley</title>
-<meta name="description" content="Full-service building and roofing company serving Bromley, Kent and South East London.">
-<link rel="icon" href="assets/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  body { margin: 0; background: #faf7f2; }
-  a { color: inherit; text-decoration: none; }
-  img { max-width: 100%; }
-  .nav-services-wrap .services-dropdown { display: none; }
-  .nav-services-wrap:hover .services-dropdown { display: flex; }
-  .services-dropdown a:hover { background: #faf7f2; }
-  .menu-toggle { display: none; }
-  .mobile-nav-panel { display: none; }
-  .mobile-nav-panel.open { display: flex; }
-  @media (max-width: 1150px) {
-    .phone-cta { display: none !important; }
-    .main-nav { gap: 18px !important; }
-  }
-  ::selection { background: oklch(0.42 0.09 152 / 0.25); }
-  summary { list-style: none; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; float: right; font-size: 20px; color: oklch(0.42 0.09 152); font-weight: 700; }
-  details[open] summary::after { content: "2"; }
-
-  /* ---------- Mobile responsive fixes ---------- */
-  @media (max-width: 780px) {
-    /* Nav: swap the full link row for a hamburger + dropdown panel */
-    .main-nav { display: none !important; }
-    .menu-toggle {
-      display: flex !important;
-      align-items: center;
-      justify-content: center;
-      width: 40px; height: 40px;
-      border: 1.5px solid oklch(0.42 0.09 152);
-      border-radius: 6px;
-      background: none;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .mobile-nav-panel {
-      flex-direction: column;
-      position: absolute;
-      top: 100%; left: 0; right: 0;
-      background: #fff;
-      border-bottom: 1px solid #e8e1d6;
-      box-shadow: 0 12px 24px rgba(38,34,32,0.1);
-      padding: 8px 20px 20px;
-      z-index: 100;
-    }
-    .mobile-nav-panel a {
-      padding: 13px 4px;
-      font-size: 15.5px;
-      font-weight: 500;
-      color: #262220;
-      border-bottom: 1px solid #f1ece4;
-    }
-    .mobile-nav-panel a.mobile-quote-btn {
-      background: oklch(0.42 0.09 152);
-      color: #fff;
-      text-align: center;
-      border-radius: 4px;
-      font-weight: 600;
-      margin-top: 10px;
-      border-bottom: none;
-    }
-
-    /* Section padding: shrink the wide desktop gutters */
-    [style*="padding:80px 48px"] { padding: 48px 20px !important; }
-    [style*="padding:100px 48px"] { padding: 48px 20px !important; }
-    [style*="padding:90px 48px"] { padding: 48px 20px !important; }
-    [style*="padding:80px 48px 60px"] { padding: 48px 20px 32px !important; }
-    [style*="padding:80px 48px 40px"] { padding: 48px 20px 28px !important; }
-    [style*="padding:56px 48px 100px"] { padding: 36px 20px 48px !important; }
-    [style*="padding:56px 24px"] { padding: 36px 20px !important; }
-    [style*="padding:64px 24px 12px"] { padding: 40px 20px 12px !important; }
-    [style*="padding:64px 48px 28px"] { padding: 40px 20px 24px !important; }
-    [style*="padding:18px 48px"] { padding: 14px 16px !important; }
-    [style*="padding:22px 22px 26px"] { padding: 18px 18px 20px !important; }
-
-    /* Grids: collapse everything to a single column */
-    [style*="grid-template-columns:1.2fr 1fr 1fr 1fr"] { grid-template-columns: 1fr !important; text-align: center; }
-    [style*="grid-template-columns:1fr 1fr"] { grid-template-columns: 1fr !important; }
-    [style*="grid-template-columns:1.1fr 1fr"] { grid-template-columns: 1fr !important; }
-    [style*="grid-template-columns:repeat(3,1fr)"] { grid-template-columns: 1fr !important; }
-    [style*="grid-template-columns:repeat(3, 1fr)"] { grid-template-columns: 1fr !important; }
-    [style*="grid-template-columns:repeat(4,1fr)"] { grid-template-columns: 1fr !important; }
-
-    /* Headings: scale down oversized desktop type */
-    [style*="font-size:64px"] { font-size: 32px !important; }
-    [style*="font-size:44px"] { font-size: 28px !important; }
-    [style*="font-size:42px"] { font-size: 26px !important; }
-    [style*="font-size:38px"] { font-size: 24px !important; }
-    [style*="font-size:30px"] { font-size: 22px !important; }
-    [style*="font-size:20px"] { font-size: 16px !important; }
-
-    /* Hero + photo heights */
-    [style*="height:640px"] { height: auto !important; padding: 72px 20px !important; }
-    [style*="height:420px"] { height: 220px !important; }
-    [style*="height:380px"] { height: 220px !important; }
-    [style*="height:220px"] { height: 180px !important; }
-
-    /* Misc spacing */
-    [style*="gap:80px"] { gap: 28px !important; }
-    [style*="gap:56px"] { gap: 32px !important; }
-    [style*="gap:64px"] { gap: 32px !important; }
-  }
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','wait_for_update':500});
+try{if(localStorage.getItem('stepco_cookie_consent')==='accepted'){gtag('consent','update',{'analytics_storage':'granted','ad_storage':'granted','ad_user_data':'granted','ad_personalization':'granted'});}}catch(e){}
+</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-M6R773H4');</script>
+<title>Builders &amp; Roofers in Bromley, Kent | Step &amp; Co</title>
+<meta name="description" content="Local builders and roofers in Bromley, Kent and South East London. Extensions, refurbishments, roofing and building. 10 years on Checkatrade. Free quotes.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://stepandcoltd.com/">
+<meta name="theme-color" content="#2d5d40">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Step &amp; Co">
+<meta property="og:title" content="Builders &amp; Roofers in Bromley, Kent | Step &amp; Co">
+<meta property="og:description" content="Local builders and roofers in Bromley, Kent and South East London. Extensions, refurbishments, roofing and building. 10 years on Checkatrade. Free quotes.">
+<meta property="og:url" content="https://stepandcoltd.com/">
+<meta property="og:image" content="https://stepandcoltd.com/assets/img/og.jpg">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/work-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://stepandcoltd.com/#website","url":"https://stepandcoltd.com/","name":"Step & Co","publisher":{"@id":"https://stepandcoltd.com/#business"}},{"@type":["GeneralContractor","RoofingContractor"],"@id":"https://stepandcoltd.com/#business","name":"Step & Co Ltd","alternateName":"Step & Co","url":"https://stepandcoltd.com/","telephone":"+447307218723","email":"stepandcoltd@gmail.com","logo":"https://stepandcoltd.com/assets/img/logo-112.png","image":"https://stepandcoltd.com/assets/img/og.jpg","description":"Local builders and roofers in Bromley, Kent and South East London: construction, refurbishment, building and roofing.","address":{"@type":"PostalAddress","addressLocality":"Bromley","addressRegion":"Kent","addressCountry":"GB"},"areaServed":[{"@type":"City","name":"Bromley"},{"@type":"City","name":"Orpington"},{"@type":"City","name":"Chislehurst"},{"@type":"City","name":"Sidcup"},{"@type":"City","name":"Beckenham"},{"@type":"City","name":"Eltham"},{"@type":"City","name":"Dartford"},{"@type":"City","name":"Sevenoaks"}],"founder":{"@type":"Person","name":"Patrick Steppel"},"sameAs":["https://www.checkatrade.com/trades/stepandco"],"knowsAbout":["Construction","Refurbishment","Building","Roofing"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What areas do you cover?","acceptedAnswer":{"@type":"Answer","text":"We are based in Bromley and work across Bromley, Orpington, Chislehurst, Sidcup, Beckenham, Eltham, Dartford, Sevenoaks and the surrounding parts of Kent and South East London."}},{"@type":"Question","name":"Do you give free quotes?","acceptedAnswer":{"@type":"Answer","text":"Yes. We offer free estimates. We visit, survey the job and send you a written quote."}},{"@type":"Question","name":"Do you do small jobs as well as big projects?","acceptedAnswer":{"@type":"Answer","text":"Yes. We do small repairs, roof leaks and plastering as well as extensions and full refurbishments."}},{"@type":"Question","name":"Are you on Checkatrade?","acceptedAnswer":{"@type":"Answer","text":"Yes. We have been on Checkatrade since February 2016 and have 69 reviews there. Checkatrade members get a £1,000 guarantee, subject to their terms."}},{"@type":"Question","name":"Do you do commercial work?","acceptedAnswer":{"@type":"Answer","text":"Yes. We work for homeowners, landlords and businesses, and we take on insurance work."}}]}]}</script>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M6R773H4"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M6R773H4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header__row">
+    <a class="logo" href="/" aria-label="Step &amp; Co home"><img src="/assets/img/logo-56.png" srcset="/assets/img/logo-56.png 1x, /assets/img/logo-112.png 2x" alt="" width="44" height="44"><span>STEP <i>&amp;</i> CO</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav"><span class="sr">Menu</span><span class="bars" aria-hidden="true"></span></button>
+    <nav id="primary-nav" class="nav" aria-label="Main">
+      <ul class="nav__list">
+        <li class="has-mega"><a href="/services/">Services <span class="caret" aria-hidden="true"></span></a>
+          <div class="mega" role="group" aria-label="Services">
+            <div class="mega__col"><a class="mega__h" href="/construction/">Construction</a><ul><li><a href="/construction/house-extensions/">House Extensions</a></li><li><a href="/construction/loft-conversions/">Loft Conversions</a></li><li><a href="/construction/new-builds/">New Builds</a></li><li><a href="/construction/garage-conversions/">Garage Conversions</a></li></ul></div><div class="mega__col"><a class="mega__h" href="/refurbishment/">Refurbishment</a><ul><li><a href="/refurbishment/full-house-refurbishment/">Full House Refurbishment</a></li><li><a href="/refurbishment/kitchen-refurbishment/">Kitchen Refurbishment</a></li><li><a href="/refurbishment/bathroom-refurbishment/">Bathroom Refurbishment</a></li><li><a href="/refurbishment/period-property-restoration/">Period Property Restoration</a></li></ul></div><div class="mega__col"><a class="mega__h" href="/building/">Building</a><ul><li><a href="/building/general-building/">General Building</a></li><li><a href="/building/plastering/">Plastering</a></li><li><a href="/building/structural-alterations/">Knock-throughs &amp; Structural Alterations</a></li><li><a href="/building/brickwork-and-rendering/">Brickwork, Pointing &amp; Rendering</a></li><li><a href="/building/insurance-repairs/">Fire, Flood &amp; Insurance Repairs</a></li></ul></div><div class="mega__col"><a class="mega__h" href="/roofing/">Roofing</a><ul><li><a href="/roofing/flat-roofs/">Flat Roofs</a></li><li><a href="/roofing/pitched-roof-repairs/">Pitched Roof Repairs</a></li><li><a href="/roofing/roof-replacement/">Roof Replacement</a></li><li><a href="/roofing/fascias-soffits-guttering/">Fascias, Soffits &amp; Guttering</a></li><li><a href="/roofing/chimney-and-leadwork/">Chimney Repairs &amp; Leadwork</a></li><li><a href="/roofing/roof-windows-and-skylights/">Roof Windows &amp; Skylights</a></li></ul></div>
+          </div>
+          <ul class="mobile-sub"><li><a href="/construction/">Construction</a></li><li><a href="/refurbishment/">Refurbishment</a></li><li><a href="/building/">Building</a></li><li><a href="/roofing/">Roofing</a></li></ul></li>
+        <li><a href="/projects/">Projects</a></li>
+        <li><a href="/reviews/">Reviews</a></li>
+        <li><a href="/areas/">Areas</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+      <div class="nav__cta"><a class="phone-link" href="tel:+447307218723"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>07307 218723</span></a><a class="btn btn--primary btn--sm" href="/contact/">Free quote</a></div>
+    </nav>
+  </div>
+</header>
+<main id="main">
 
-<!-- Cookie consent banner -->
-<div id="cookieBanner" style="display:none; position:fixed; bottom:0; left:0; right:0; z-index:200; background:#211d1a; color:#d8d2c9; padding:20px 24px; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; box-shadow:0 -8px 24px rgba(0,0,0,0.2); font-family:'Work Sans', sans-serif;">
-  <div style="font-size:14px; line-height:1.6; max-width:640px;">
-    We use cookies to understand how visitors use this site, via Google Analytics. You can accept or decline below. See our <a href="Cookie-Policy.html" style="color:#fff; text-decoration:underline;">Cookie Policy</a> for details.
+
+<section class="hero hero--home"><div class="wrap hero__row">
+  <div class="hero__copy">
+    <p class="chip"><span class="dot"></span>Checkatrade member for 10 years</p>
+    <h1>Builders and roofers in Bromley</h1>
+    <p class="hero__lead">Extensions, refurbishments, general building and roofing, done by one local team. Clear written quotes, tidy sites and regular updates.</p>
+    <div class="hero__btns"><a class="btn btn--primary" href="/contact/">Get a free quote</a><a class="btn btn--ghost" href="tel:+447307218723"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>07307 218723</span></a></div>
+    <ul class="hero__ticks"><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Free estimates</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Domestic and commercial</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Insurance work undertaken</span></li></ul>
   </div>
-  <div style="display:flex; gap:10px; flex-shrink:0;">
-    <button id="cookieDecline" type="button" style="background:none; border:1.5px solid #8a8279; color:#d8d2c9; padding:10px 20px; border-radius:4px; font-weight:600; font-size:14px; cursor:pointer;">Decline</button>
-    <button id="cookieAccept" type="button" style="background:oklch(0.42 0.09 152); border:none; color:#fff; padding:10px 20px; border-radius:4px; font-weight:600; font-size:14px; cursor:pointer;">Accept</button>
+  <div class="collage" aria-label="Recent projects">
+    <figure class="collage__a"><img src="/assets/img/kitchen-teal-skylight-1024.webp" srcset="/assets/img/kitchen-teal-skylight-480.webp 480w, /assets/img/kitchen-teal-skylight-800.webp 800w, /assets/img/kitchen-teal-skylight-1024.webp 1024w" sizes="(min-width: 900px) 360px, 70vw" width="1024" height="768" alt="Open-plan kitchen with teal units, an oak worktop and a large rooflight" fetchpriority="high" decoding="async"></figure>
+    <figure class="collage__b"><img src="/assets/img/exterior-extension-1024.webp" srcset="/assets/img/exterior-extension-480.webp 480w, /assets/img/exterior-extension-800.webp 800w, /assets/img/exterior-extension-1024.webp 1024w" sizes="(min-width: 900px) 220px, 40vw" width="1024" height="1534" alt="Brick rear extension on a terraced house, with French doors and a timber deck" fetchpriority="high" decoding="async"></figure>
+    <figure class="collage__c"><img src="/assets/img/roof-repair-workman-1024.webp" srcset="/assets/img/roof-repair-workman-480.webp 480w, /assets/img/roof-repair-workman-800.webp 800w, /assets/img/roof-repair-workman-1024.webp 1024w" sizes="(min-width: 900px) 260px, 50vw" width="1024" height="768" alt="Aerial view of a flat felt roof beside a tiled pitched roof, with a roofer at work" fetchpriority="high" decoding="async"></figure>
+    <div class="collage__badge"><b>69</b><span>Checkatrade reviews</span></div>
   </div>
+</div></section>
+<section class="stats" aria-label="Step &amp; Co at a glance"><div class="wrap stats__row">
+  <div><b>10</b><span>years on Checkatrade</span></div>
+  <div><b>69</b><span>customer reviews</span></div>
+  <div><b>62</b><span>rated 9/10 or higher</span></div>
+  <div><b>£1,000</b><span>Checkatrade guarantee*</span></div>
+</div><p class="wrap small stats__note">*Checkatrade guarantee: terms and conditions apply.</p></section>
+
+<section id="services" class="section" aria-labelledby="svc-h"><div class="wrap">
+  <h2 id="svc-h">What we do</h2>
+  <p class="lead">Four main services, all from one team. Pick the one that fits, or call and tell us what you need.</p>
+  <div class="grid grid--4">
+  <article class="svc">
+    <a class="svc__img" href="/construction/" tabindex="-1" aria-hidden="true"><img src="/assets/img/exterior-extension-1024.webp" srcset="/assets/img/exterior-extension-480.webp 480w, /assets/img/exterior-extension-800.webp 800w, /assets/img/exterior-extension-1024.webp 1024w" sizes="(min-width: 1100px) 260px, (min-width: 600px) 45vw, 100vw" width="1024" height="1534" alt="Brick rear extension on a terraced house, with French doors and a timber deck" loading="lazy" decoding="async"></a>
+    <div class="svc__body"><h3><a href="/construction/">Construction</a></h3><p>House extensions, loft conversions, garage conversions and new builds in Bromley, Kent and South East London.</p>
+    <ul><li><a href="/construction/house-extensions/">House Extensions</a></li><li><a href="/construction/loft-conversions/">Loft Conversions</a></li><li><a href="/construction/new-builds/">New Builds</a></li><li><a href="/construction/garage-conversions/">Garage Conversions</a></li></ul></div></article><article class="svc">
+    <a class="svc__img" href="/refurbishment/" tabindex="-1" aria-hidden="true"><img src="/assets/img/kitchen-teal-skylight-1024.webp" srcset="/assets/img/kitchen-teal-skylight-480.webp 480w, /assets/img/kitchen-teal-skylight-800.webp 800w, /assets/img/kitchen-teal-skylight-1024.webp 1024w" sizes="(min-width: 1100px) 260px, (min-width: 600px) 45vw, 100vw" width="1024" height="768" alt="Open-plan kitchen with teal units, an oak worktop and a large rooflight" loading="lazy" decoding="async"></a>
+    <div class="svc__body"><h3><a href="/refurbishment/">Refurbishment</a></h3><p>Full house refurbishments, kitchens, bathrooms and period property restoration in Bromley and South East London.</p>
+    <ul><li><a href="/refurbishment/full-house-refurbishment/">Full House Refurbishment</a></li><li><a href="/refurbishment/kitchen-refurbishment/">Kitchen Refurbishment</a></li><li><a href="/refurbishment/bathroom-refurbishment/">Bathroom Refurbishment</a></li><li><a href="/refurbishment/period-property-restoration/">Period Property Restoration</a></li></ul></div></article><article class="svc">
+    <a class="svc__img" href="/building/" tabindex="-1" aria-hidden="true"><img src="/assets/img/hallway-radiator-cover-960.webp" srcset="/assets/img/hallway-radiator-cover-480.webp 480w, /assets/img/hallway-radiator-cover-800.webp 800w, /assets/img/hallway-radiator-cover-960.webp 960w" sizes="(min-width: 1100px) 260px, (min-width: 600px) 45vw, 100vw" width="960" height="1280" alt="Hallway with a fitted radiator cover, new flooring and fresh decoration" loading="lazy" decoding="async"></a>
+    <div class="svc__body"><h3><a href="/building/">Building</a></h3><p>Local builders in Bromley for general building, plastering, structural alterations, brickwork and insurance repairs.</p>
+    <ul><li><a href="/building/general-building/">General Building</a></li><li><a href="/building/plastering/">Plastering</a></li><li><a href="/building/structural-alterations/">Knock-throughs &amp; Structural Alterations</a></li><li><a href="/building/brickwork-and-rendering/">Brickwork, Pointing &amp; Rendering</a></li></ul></div></article><article class="svc">
+    <a class="svc__img" href="/roofing/" tabindex="-1" aria-hidden="true"><img src="/assets/img/roof-repair-workman-1024.webp" srcset="/assets/img/roof-repair-workman-480.webp 480w, /assets/img/roof-repair-workman-800.webp 800w, /assets/img/roof-repair-workman-1024.webp 1024w" sizes="(min-width: 1100px) 260px, (min-width: 600px) 45vw, 100vw" width="1024" height="768" alt="Aerial view of a flat felt roof beside a tiled pitched roof, with a roofer at work" loading="lazy" decoding="async"></a>
+    <div class="svc__body"><h3><a href="/roofing/">Roofing</a></h3><p>Roofers in Bromley, Kent and South East London.</p>
+    <ul><li><a href="/roofing/flat-roofs/">Flat Roofs</a></li><li><a href="/roofing/pitched-roof-repairs/">Pitched Roof Repairs</a></li><li><a href="/roofing/roof-replacement/">Roof Replacement</a></li><li><a href="/roofing/fascias-soffits-guttering/">Fascias, Soffits &amp; Guttering</a></li></ul></div></article>
+  </div>
+</div></section>
+
+<section class="section section--sand"><div class="wrap split split--photo">
+  <figure class="tall"><img src="/assets/img/hallway-radiator-cover-960.webp" srcset="/assets/img/hallway-radiator-cover-480.webp 480w, /assets/img/hallway-radiator-cover-800.webp 800w, /assets/img/hallway-radiator-cover-960.webp 960w" sizes="(min-width: 860px) 380px, 90vw" width="960" height="1280" alt="Hallway with a fitted radiator cover, new flooring and fresh decoration" loading="lazy" decoding="async"></figure>
+  <div>
+    <h2>One team for the building and the roof</h2>
+    <p>Most builders do not do roofing. Most roofers do not do building. We do both, which means fewer people on your project and no finger-pointing if something needs fixing.</p>
+    <ul class="ticks">
+      <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Local to Bromley, so we can visit quickly</span></li>
+      <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Written quotes that explain the work in plain English</span></li>
+      <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Small jobs welcome as well as big projects</span></li>
+      <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Domestic and commercial work, and insurance work</span></li>
+      <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>A tidy site and a snag check at the end</span></li>
+    </ul>
+    <p><a class="btn btn--primary" href="/about/">More about us</a></p>
+  </div>
+</div></section>
+
+<section class="section" aria-labelledby="work-h"><div class="wrap">
+  <div class="section__head"><h2 id="work-h">Recent work</h2><a class="btn btn--ghost btn--sm" href="/projects/">See all projects <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  <div class="mosaic"><figure><img src="/assets/img/kitchen-teal-skylight-1024.webp" srcset="/assets/img/kitchen-teal-skylight-480.webp 480w, /assets/img/kitchen-teal-skylight-800.webp 800w, /assets/img/kitchen-teal-skylight-1024.webp 1024w" sizes="(min-width: 900px) 360px, (min-width: 600px) 45vw, 100vw" width="1024" height="768" alt="Open-plan kitchen with teal units, an oak worktop and a large rooflight" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/exterior-extension-1024.webp" srcset="/assets/img/exterior-extension-480.webp 480w, /assets/img/exterior-extension-800.webp 800w, /assets/img/exterior-extension-1024.webp 1024w" sizes="(min-width: 900px) 360px, (min-width: 600px) 45vw, 100vw" width="1024" height="1534" alt="Brick rear extension on a terraced house, with French doors and a timber deck" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/roof-repair-workman-1024.webp" srcset="/assets/img/roof-repair-workman-480.webp 480w, /assets/img/roof-repair-workman-800.webp 800w, /assets/img/roof-repair-workman-1024.webp 1024w" sizes="(min-width: 900px) 360px, (min-width: 600px) 45vw, 100vw" width="1024" height="768" alt="Aerial view of a flat felt roof beside a tiled pitched roof, with a roofer at work" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/bathroom-green-fitout-1024.webp" srcset="/assets/img/bathroom-green-fitout-480.webp 480w, /assets/img/bathroom-green-fitout-800.webp 800w, /assets/img/bathroom-green-fitout-1024.webp 1024w" sizes="(min-width: 900px) 360px, (min-width: 600px) 45vw, 100vw" width="1024" height="1534" alt="Bathroom with green walls, a black-framed shower screen, herringbone flooring and a patterned vanity unit" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/hallway-bifold-garden-1024.webp" srcset="/assets/img/hallway-bifold-garden-480.webp 480w, /assets/img/hallway-bifold-garden-800.webp 800w, /assets/img/hallway-bifold-garden-1024.webp 1024w" sizes="(min-width: 900px) 360px, (min-width: 600px) 45vw, 100vw" width="1024" height="684" alt="Open-plan room with a tall black radiator, a green bathroom beyond and glazed doors to the garden" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/roof-pitched-599.webp" srcset="/assets/img/roof-pitched-480.webp 480w, /assets/img/roof-pitched-599.webp 599w" sizes="(min-width: 900px) 360px, (min-width: 600px) 45vw, 100vw" width="599" height="449" alt="Newly tiled pitched roof with a black fascia on a white rendered house" loading="lazy" decoding="async"></figure></div>
+</div></section>
+
+<section class="section section--green" aria-labelledby="rv-h"><div class="wrap">
+  <h2 id="rv-h">What our customers say</h2>
+  <p class="lead">Real reviews from our Checkatrade profile, shown in full.</p>
+  <div class="reviews-feature">
+    <article class="review review--feature" data-cats="roofing building">
+  <span class="review__quote"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="currentColor"><path d="M7.2 6C4.9 7.2 3.5 9.5 3.5 12.6V18h6v-6H6.4c.1-1.5.9-2.6 2.3-3.4zm9.3 0c-2.3 1.2-3.7 3.5-3.7 6.6V18h6v-6h-3.1c.1-1.5.9-2.6 2.3-3.4z"/></svg></span>
+  <header class="review__head">
+    <span class="score" aria-label="Rated 10 out of 10"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><b>10</b><span>/10</span></span>
+    <h3 class="review__title">Repair of pitched roof</h3>
+  </header>
+  <p class="review__text">In extreme weather rainwater would leak into the study potentially causing damage to the ceiling, window seals &amp; floors. Daryl attended promptly to carry out a survey, discussing the repair works with me clearly &amp; providing a detail written quotation. Then attending the next day to complete the works as scheduled. Removing the complete tiled roof installing weathering lead flashing, repairing damage mortar &amp; tiles. The work was carried out in a professional manner taking care to ensure the finish was of a high standard visually, in keeping with other houses in the road</p>
+  
+  <footer class="review__meta"><span>Verified Checkatrade reviewer</span><span>Job location: DA14</span><time datetime="2024-08-16">16 August 2024</time></footer>
+</article>
+    <div class="reviews-feature__side"><article class="review" data-cats="construction">
+  
+  <header class="review__head">
+    <span class="score" aria-label="Rated 9.25 out of 10"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><b>9.25</b><span>/10</span></span>
+    <h3 class="review__title">Two storey extension</h3>
+  </header>
+  <p class="review__text">From the start were very attentive to our needs. They had to match to old odd coloured bricks and did so perfectly. Listened to our requests and alterations as the job progressed. All staff really friendly and helpful. Finished job was exactly as we wanted and iverall finish was high standard. Pricing was competitive and did not change from start to finish.</p>
+  
+  <footer class="review__meta"><span>Checkatrade reviewer</span><span>Job location: BR7</span><time datetime="2023-09-07">7 September 2023</time></footer>
+</article><article class="review" data-cats="refurbishment">
+  
+  <header class="review__head">
+    <span class="score" aria-label="Rated 10 out of 10"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><b>10</b><span>/10</span></span>
+    <h3 class="review__title">Full house refurbishment</h3>
+  </header>
+  <p class="review__text">Patrick and the team did a great job on our house while carrying out a significant amount of work. Both communication and attention to detail were excellent and I would recommend them to others.</p>
+  
+  <footer class="review__meta"><span>Verified Checkatrade reviewer</span><span>Job location: BR7</span><time datetime="2024-01-25">25 January 2024</time></footer>
+</article><article class="review" data-cats="refurbishment building">
+  
+  <header class="review__head">
+    <span class="score" aria-label="Rated 10 out of 10"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><b>10</b><span>/10</span></span>
+    <h3 class="review__title">Widen a door between dinning room and kitchen</h3>
+  </header>
+  <p class="review__text">We recently had the pleasure of working with Step and co to widen the door between our dining room and kitchen. The workmanship was top-notch, with careful attention to detail and a clean finish that seamlessly blended with our existing decor. The project was completed on time and within budget, and the team was professional and courteous throughout. We are thrilled with the results and would highly recommend Step and co. Overall, we couldn’t be happier with the transformation!</p>
+  
+  <footer class="review__meta"><span>Verified Checkatrade reviewer</span><span>Job location: BR1</span><time datetime="2024-07-13">13 July 2024</time></footer>
+</article></div>
+  </div>
+  <p class="center"><a class="btn btn--light" href="/reviews/">Read all 69 reviews <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+</div></section>
+<section class="section section--sand" aria-labelledby="proc-h"><div class="wrap">
+  <h2 id="proc-h">How it works</h2>
+  <ol class="steps"><li><h3>Call or send a message</h3><p>Tell us what you need. We book a visit, often within a few days.</p></li><li><h3>We survey and quote</h3><p>We look at the job, explain what we find, and send a written quote. Estimates are free.</p></li><li><h3>We do the work</h3><p>You get a start date and regular updates. Changes are agreed in writing first.</p></li><li><h3>We tidy up and check</h3><p>We clear the site, go through the job with you and fix any snags straight away.</p></li></ol>
+</div></section>
+
+<section class="section" aria-labelledby="area-h"><div class="wrap">
+  <h2 id="area-h">Areas we cover</h2>
+  <p class="lead">We are based in Bromley and work across South East London and the Kent border.</p>
+  <ul class="chips"><li><a href="/areas/bromley/">Builders and roofers in Bromley</a></li><li><a href="/areas/orpington/">Builders and roofers in Orpington</a></li><li><a href="/areas/chislehurst/">Builders and roofers in Chislehurst</a></li><li><a href="/areas/sidcup/">Builders and roofers in Sidcup</a></li><li><a href="/areas/beckenham/">Builders and roofers in Beckenham</a></li><li><a href="/areas/eltham/">Builders and roofers in Eltham</a></li><li><a href="/areas/dartford/">Builders and roofers in Dartford</a></li><li><a href="/areas/sevenoaks/">Builders and roofers in Sevenoaks</a></li></ul>
+</div></section>
+
+<section class="section" aria-labelledby="faq-h"><div class="wrap narrow">
+  <h2 id="faq-h">Common questions</h2>
+  <details class="faq"><summary>What areas do you cover?</summary><p>We are based in Bromley and work across Bromley, Orpington, Chislehurst, Sidcup, Beckenham, Eltham, Dartford, Sevenoaks and the surrounding parts of Kent and South East London.</p></details><details class="faq"><summary>Do you give free quotes?</summary><p>Yes. We offer free estimates. We visit, survey the job and send you a written quote.</p></details><details class="faq"><summary>Do you do small jobs as well as big projects?</summary><p>Yes. We do small repairs, roof leaks and plastering as well as extensions and full refurbishments.</p></details><details class="faq"><summary>Are you on Checkatrade?</summary><p>Yes. We have been on Checkatrade since February 2016 and have 69 reviews there. Checkatrade members get a £1,000 guarantee, subject to their terms.</p></details><details class="faq"><summary>Do you do commercial work?</summary><p>Yes. We work for homeowners, landlords and businesses, and we take on insurance work.</p></details>
+</div></section>
+<section class="cta-band">
+  <div class="wrap cta-band__row"><div><h2>Get a free, written quote</h2><p>Tell us about the job. We will arrange a visit and send a clear quote. No pressure.</p></div>
+  <div class="cta-band__btns"><a class="btn btn--primary" href="/contact/">Request a quote</a><a class="btn btn--light" href="tel:+447307218723"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>07307 218723</span></a></div></div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer__grid">
+    <div class="footer__about">
+      <p class="footer__brand"><img src="/assets/img/logo-56.png" alt="" width="44" height="44"><span>STEP <i>&amp;</i> CO</span></p>
+      <p>Builders and roofers in Bromley, Kent and South East London. Domestic and commercial work, free estimates, insurance work undertaken.</p>
+      <p><a href="tel:+447307218723">07307 218723</a><br><a href="mailto:stepandcoltd@gmail.com">stepandcoltd@gmail.com</a></p>
+      <p class="small">Step &amp; Co Ltd · VAT registered</p>
+    </div>
+    <div><p class="footer__h">Services</p><ul><li><a href="/construction/">Construction</a></li><li><a href="/refurbishment/">Refurbishment</a></li><li><a href="/building/">Building</a></li><li><a href="/roofing/">Roofing</a></li><li><a href="/roofing/flat-roofs/">Flat roofs</a></li><li><a href="/construction/loft-conversions/">Loft conversions</a></li></ul></div>
+    <div><p class="footer__h">Areas</p><ul><li><a href="/areas/bromley/">Bromley</a></li><li><a href="/areas/orpington/">Orpington</a></li><li><a href="/areas/chislehurst/">Chislehurst</a></li><li><a href="/areas/sidcup/">Sidcup</a></li><li><a href="/areas/beckenham/">Beckenham</a></li><li><a href="/areas/eltham/">Eltham</a></li><li><a href="/areas/dartford/">Dartford</a></li><li><a href="/areas/sevenoaks/">Sevenoaks</a></li></ul></div>
+    <div><p class="footer__h">Company</p><ul>
+      <li><a href="/projects/">Projects</a></li><li><a href="/reviews/">Reviews</a></li><li><a href="/about/">About us</a></li><li><a href="/contact/">Contact</a></li>
+      <li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li>
+      <li><button type="button" class="linklike" data-cookie-settings>Cookie settings</button></li>
+      <li><a href="https://www.checkatrade.com/trades/stepandco" rel="noopener" target="_blank">Checkatrade profile</a></li></ul></div>
+  </div>
+  <div class="wrap footer__base"><span>© 2026 Step &amp; Co Ltd. All rights reserved.</span><span>Website by JWC Performance</span></div>
+</footer>
+<div class="mobile-bar" role="group" aria-label="Quick contact">
+  <a href="tel:+447307218723"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg> Call now</a><a href="/contact/" class="alt">Free quote</a>
 </div>
-<script>
-(function(){
-  var CONSENT_KEY = 'stepco_cookie_consent';
-  function getConsent(){ try { return localStorage.getItem(CONSENT_KEY); } catch(e) { return null; } }
-  function setConsent(v){ try { localStorage.setItem(CONSENT_KEY, v); } catch(e) {} }
-
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){ dataLayer.push(arguments); }
-  window.gtag = window.gtag || gtag;
-
-  var stored = getConsent();
-  if (stored === 'accepted') {
-    gtag('consent', 'update', {
-      'analytics_storage': 'granted',
-      'ad_storage': 'granted',
-      'ad_user_data': 'granted',
-      'ad_personalization': 'granted'
-    });
-  }
-
-  document.addEventListener('DOMContentLoaded', function(){
-    var banner = document.getElementById('cookieBanner');
-    if (!banner) return;
-    if (stored === 'accepted' || stored === 'declined') {
-      banner.style.display = 'none';
-      return;
-    }
-    banner.style.display = 'flex';
-
-    document.getElementById('cookieAccept').addEventListener('click', function(){
-      setConsent('accepted');
-      gtag('consent', 'update', {
-        'analytics_storage': 'granted',
-        'ad_storage': 'granted',
-        'ad_user_data': 'granted',
-        'ad_personalization': 'granted'
-      });
-      banner.style.display = 'none';
-    });
-
-    document.getElementById('cookieDecline').addEventListener('click', function(){
-      setConsent('declined');
-      banner.style.display = 'none';
-    });
-  });
-})();
-</script>
-
-<div style="font-family: 'Work Sans', sans-serif; color: #262220; background: #faf7f2; min-height: 100vh;">
-
-  <nav style="display:flex; align-items:center; justify-content:space-between; padding:18px 48px; background:#faf7f2; border-bottom:1px solid #e8e1d6; position:sticky; top:0; z-index:50;">
-    <a href="index.html" style="display:flex; align-items:center; gap:10px; margin-right:32px; flex-shrink:0;">
-      <img src="assets/logo.png" alt="Step & Co" style="height:44px; width:44px; object-fit:contain; border-radius:50%;"/>
-      <div style="font-family:'Zilla Slab',serif; font-size:22px; font-weight:700; letter-spacing:0.02em; white-space:nowrap;">STEP <span style="color:oklch(0.42 0.09 152)">&amp;</span> CO</div>
-    </a>
-    <div class="main-nav" style="display:flex; align-items:center; gap:22px;">
-      <a href="index.html" style="font-weight:600; font-size:15px; border-bottom:2px solid oklch(0.42 0.09 152); padding-bottom:4px;">Home</a>
-      <div class="nav-services-wrap" style="position:relative; display:flex; align-items:center;">
-        <a href="Services.html" style="font-weight:500; font-size:15px; color:#57504a; display:flex; align-items:center; gap:5px;">Services <span style="font-size:10px;">&#9662;</span></a>
-        
-        <div class="services-dropdown" style="position:absolute; top:100%; left:0; padding-top:14px; flex-direction:column; min-width:250px; z-index:60;">
-          <div style="background:#fff; border:1px solid #e8e1d6; border-radius:8px; box-shadow:0 12px 30px rgba(38,34,32,0.14); padding:8px; display:flex; flex-direction:column; gap:2px;">
-            <a href="Services.html" style="padding:10px 14px; border-radius:5px; font-size:14.5px; font-weight:600; color:#262220;">All Services</a>
-            <a href="Service-Roofing.html" style="padding:10px 14px; border-radius:5px; font-size:14.5px; color:#4a443e;">Roofing</a>
-            <a href="Service-Extensions.html" style="padding:10px 14px; border-radius:5px; font-size:14.5px; color:#4a443e;">Extensions &amp; New Builds</a>
-            <a href="Service-General-Building.html" style="padding:10px 14px; border-radius:5px; font-size:14.5px; color:#4a443e;">General Building</a>
-            <a href="Service-Refurbishments.html" style="padding:10px 14px; border-radius:5px; font-size:14.5px; color:#4a443e;">Refurbishments</a>
-            <a href="Service-Kitchens-Bathrooms.html" style="padding:10px 14px; border-radius:5px; font-size:14.5px; color:#4a443e;">Kitchens &amp; Bathrooms</a>
-            <a href="Service-Carpentry.html" style="padding:10px 14px; border-radius:5px; font-size:14.5px; color:#4a443e;">Carpentry &amp; Conversions</a>
-          </div>
-        </div>
-      </div>
-      <a href="Portfolio.html" style="font-weight:500; font-size:15px; color:#57504a;">Portfolio</a>
-      <a href="Reviews.html" style="font-weight:500; font-size:15px; color:#57504a;">Reviews</a>
-      <a href="Contact.html" style="font-weight:500; font-size:15px; color:#57504a;">Contact</a>
-      <a href="tel:07307218723" class="phone-cta" style="border:1.5px solid oklch(0.42 0.09 152); color:oklch(0.42 0.09 152); padding:9px 18px; border-radius:4px; font-weight:600; font-size:14px; white-space:nowrap; flex-shrink:0;">07307 218723</a>
-      <a href="Contact.html" style="background:oklch(0.42 0.09 152); color:#fff; padding:11px 22px; border-radius:4px; font-weight:600; font-size:14px;">Request a Quote</a>
-    </div>
-    <button type="button" class="menu-toggle" aria-label="Open menu" onclick="document.getElementById('mobileNavPanel').classList.toggle('open')">
-      <svg width="20" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="20" height="2" rx="1" fill="#262220"/>
-        <rect y="6" width="20" height="2" rx="1" fill="#262220"/>
-        <rect y="12" width="20" height="2" rx="1" fill="#262220"/>
-      </svg>
-    </button>
-    <div id="mobileNavPanel" class="mobile-nav-panel">
-      <a href="index.html">Home</a>
-      <a href="Services.html">All Services</a>
-      <a href="Service-Roofing.html">&nbsp;&nbsp;Roofing</a>
-      <a href="Service-Extensions.html">&nbsp;&nbsp;Extensions &amp; New Builds</a>
-      <a href="Service-General-Building.html">&nbsp;&nbsp;General Building</a>
-      <a href="Service-Refurbishments.html">&nbsp;&nbsp;Refurbishments</a>
-      <a href="Service-Kitchens-Bathrooms.html">&nbsp;&nbsp;Kitchens &amp; Bathrooms</a>
-      <a href="Service-Carpentry.html">&nbsp;&nbsp;Carpentry &amp; Conversions</a>
-      <a href="Portfolio.html">Portfolio</a>
-      <a href="Reviews.html">Reviews</a>
-      <a href="Contact.html">Contact</a>
-      <a href="tel:07307218723">Call: 07307 218723</a>
-      <a href="Contact.html" class="mobile-quote-btn">Request a Quote</a>
-    </div>
-  </nav>
-
-  <div style="position:relative; height:640px; width:100%;">
-    <img src="assets/exterior-extension.png" alt="Trusted builders and roofers in Bromley" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;"/>
-    <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,17,14,0.35) 0%, rgba(20,17,14,0.55) 100%); pointer-events:none;"></div>
-    <div style="position:relative; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:0 24px; gap:22px;">
-      <div style="color:#f2ede4; font-family:'Zilla Slab',serif; font-weight:700; font-size:64px; line-height:1.05; max-width:900px; text-shadow:0 2px 24px rgba(0,0,0,0.25);">Trusted Builders &amp; Roofers in Bromley</div>
-      <div style="color:#f2ede4; font-size:20px; font-weight:400; max-width:640px; opacity:0.95;">General building, roofing, extensions and refurbishments, done properly, on time, by a local team.</div>
-      <div style="display:flex; gap:16px; margin-top:10px;">
-        <a href="Contact.html" style="background:oklch(0.42 0.09 152); color:#fff; padding:15px 30px; border-radius:4px; font-weight:600; font-size:16px; white-space:nowrap;">Request a Free Quote</a>
-        <a href="Portfolio.html" style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.6); color:#fff; padding:15px 30px; border-radius:4px; font-weight:600; font-size:16px; white-space:nowrap;">See Our Work</a>
-      </div>
-    </div>
-  </div>
-
-  <div style="display:flex; justify-content:center; gap:80px; padding:56px 24px; flex-wrap:wrap; background:#fff; border-bottom:1px solid #e8e1d6;">
-    <div style="display:flex; flex-direction:column; align-items:center; gap:14px; max-width:180px; text-align:center;">
-      <div style="width:76px; height:76px; border-radius:50%; background:oklch(0.42 0.09 152); color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Zilla Slab',serif; font-weight:700; font-size:20px;">£1,000</div>
-      <div style="font-weight:600; font-size:15px;">Checkatrade Guarantee</div>
-    </div>
-    <div style="display:flex; flex-direction:column; align-items:center; gap:14px; max-width:180px; text-align:center;">
-      <div style="width:76px; height:76px; border-radius:50%; background:oklch(0.58 0.13 45); color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Zilla Slab',serif; font-weight:700; font-size:20px;">69</div>
-      <div style="font-weight:600; font-size:15px;">Verified Customer Reviews</div>
-    </div>
-    <div style="display:flex; flex-direction:column; align-items:center; gap:14px; max-width:180px; text-align:center;">
-      <div style="width:76px; height:76px; border-radius:50%; background:oklch(0.42 0.09 152); color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Zilla Slab',serif; font-weight:700; font-size:20px;">10 yrs</div>
-      <div style="font-weight:600; font-size:15px;">On Checkatrade</div>
-    </div>
-    <div style="display:flex; flex-direction:column; align-items:center; gap:14px; max-width:180px; text-align:center;">
-      <div style="width:76px; height:76px; border-radius:50%; background:oklch(0.58 0.13 45); color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Zilla Slab',serif; font-weight:700; font-size:15px; text-align:center; padding:6px;">FMB Member</div>
-      <div style="font-weight:600; font-size:15px;">Federation of Master Builders</div>
-    </div>
-  </div>
-
-  <div style="max-width:1200px; margin:0 auto; padding:100px 48px; display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center;">
-    <div>
-      <div style="font-size:14px; font-weight:700; letter-spacing:0.08em; color:oklch(0.42 0.09 152); text-transform:uppercase; margin-bottom:14px;">Welcome to Step &amp; Co</div>
-      <div style="font-family:'Zilla Slab',serif; font-size:38px; font-weight:700; line-height:1.15; margin-bottom:22px;">A full-service building and roofing company for Bromley &amp; South East London</div>
-      <div style="font-size:16px; line-height:1.75; color:#4a443e; margin-bottom:16px;">Run by Patrick Steppel, Step &amp; Co has spent 10 years building a reputation for straightforward, no-hassle work that meets deadlines and exceeds expectations. We work closely with every client to ensure complete satisfaction from quote to completion.</div>
-      <div style="font-size:16px; line-height:1.75; color:#4a443e; margin-bottom:28px;">From roofing repairs to full extensions, our fully qualified team covers domestic and commercial work, backed by free estimates and insurance work undertaken.</div>
-      <a href="Contact.html" style="display:inline-block; background:oklch(0.42 0.09 152); color:#fff; padding:14px 28px; border-radius:4px; font-weight:600; font-size:15px;">Get in Touch</a>
-    </div>
-    <img src="assets/kitchen-teal-skylight.png" alt="Recent Step & Co project" style="width:100%; height:420px; object-fit:cover; border-radius:10px;"/>
-  </div>
-
-  <div style="background:oklch(0.42 0.09 152); padding:64px 24px 12px; text-align:center;">
-    <div style="font-family:'Zilla Slab',serif; color:#fff; font-size:30px; font-weight:700;">What We Do</div>
-    <div style="color:#e3ecdd; font-size:16px; margin-top:8px;">General building services across Bromley, Kent &amp; South East London</div>
-  </div>
-  <div style="max-width:1200px; margin:0 auto; padding:56px 48px 100px;">
-    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:28px;">
-      <a href="Service-Roofing.html" style="background:#fff; border-radius:8px; padding:36px 30px; box-shadow:0 12px 30px rgba(38,34,32,0.1); display:flex; flex-direction:column; gap:14px;">
-          <div style="width:48px; height:48px; border-radius:8px; background:oklch(0.58 0.13 45 / 0.14); display:flex; align-items:center; justify-content:center;">
-            <div style="width:18px; height:18px; border-radius:4px; background:oklch(0.58 0.13 45);"></div>
-          </div>
-          <div style="font-family:'Zilla Slab',serif; font-weight:700; font-size:19px;">Roofing</div>
-          <div style="font-size:14.5px; line-height:1.6; color:#5a544d;">Repairs, replacements and leadworks carried out cleanly and efficiently.</div>
-        </a>
-      <a href="Service-Extensions.html" style="background:#fff; border-radius:8px; padding:36px 30px; box-shadow:0 12px 30px rgba(38,34,32,0.1); display:flex; flex-direction:column; gap:14px;">
-          <div style="width:48px; height:48px; border-radius:8px; background:oklch(0.58 0.13 45 / 0.14); display:flex; align-items:center; justify-content:center;">
-            <div style="width:18px; height:18px; border-radius:4px; background:oklch(0.58 0.13 45);"></div>
-          </div>
-          <div style="font-family:'Zilla Slab',serif; font-weight:700; font-size:19px;">Extensions &amp; New Builds</div>
-          <div style="font-size:14.5px; line-height:1.6; color:#5a544d;">From single-storey extensions to full new-build projects, planned and delivered end to end.</div>
-        </a>
-      <a href="Service-General-Building.html" style="background:#fff; border-radius:8px; padding:36px 30px; box-shadow:0 12px 30px rgba(38,34,32,0.1); display:flex; flex-direction:column; gap:14px;">
-          <div style="width:48px; height:48px; border-radius:8px; background:oklch(0.58 0.13 45 / 0.14); display:flex; align-items:center; justify-content:center;">
-            <div style="width:18px; height:18px; border-radius:4px; background:oklch(0.58 0.13 45);"></div>
-          </div>
-          <div style="font-family:'Zilla Slab',serif; font-weight:700; font-size:19px;">General Building</div>
-          <div style="font-size:14.5px; line-height:1.6; color:#5a544d;">Brick and concrete structural repairs, foundations, demolition and everyday building work.</div>
-        </a>
-      <a href="Service-Refurbishments.html" style="background:#fff; border-radius:8px; padding:36px 30px; box-shadow:0 12px 30px rgba(38,34,32,0.1); display:flex; flex-direction:column; gap:14px;">
-          <div style="width:48px; height:48px; border-radius:8px; background:oklch(0.58 0.13 45 / 0.14); display:flex; align-items:center; justify-content:center;">
-            <div style="width:18px; height:18px; border-radius:4px; background:oklch(0.58 0.13 45);"></div>
-          </div>
-          <div style="font-family:'Zilla Slab',serif; font-weight:700; font-size:19px;">Refurbishments</div>
-          <div style="font-size:14.5px; line-height:1.6; color:#5a544d;">Whole-property refurbishments including period and listed building restoration.</div>
-        </a>
-      <a href="Service-Kitchens-Bathrooms.html" style="background:#fff; border-radius:8px; padding:36px 30px; box-shadow:0 12px 30px rgba(38,34,32,0.1); display:flex; flex-direction:column; gap:14px;">
-          <div style="width:48px; height:48px; border-radius:8px; background:oklch(0.58 0.13 45 / 0.14); display:flex; align-items:center; justify-content:center;">
-            <div style="width:18px; height:18px; border-radius:4px; background:oklch(0.58 0.13 45);"></div>
-          </div>
-          <div style="font-family:'Zilla Slab',serif; font-weight:700; font-size:19px;">Kitchens &amp; Bathrooms</div>
-          <div style="font-size:14.5px; line-height:1.6; color:#5a544d;">Kitchen and bathroom fit-outs alongside tiling, plastering and decoration.</div>
-        </a>
-      <a href="Service-Carpentry.html" style="background:#fff; border-radius:8px; padding:36px 30px; box-shadow:0 12px 30px rgba(38,34,32,0.1); display:flex; flex-direction:column; gap:14px;">
-          <div style="width:48px; height:48px; border-radius:8px; background:oklch(0.58 0.13 45 / 0.14); display:flex; align-items:center; justify-content:center;">
-            <div style="width:18px; height:18px; border-radius:4px; background:oklch(0.58 0.13 45);"></div>
-          </div>
-          <div style="font-family:'Zilla Slab',serif; font-weight:700; font-size:19px;">Carpentry &amp; Conversions</div>
-          <div style="font-size:14.5px; line-height:1.6; color:#5a544d;">Loft and garage conversions, partition walls, cladding and bespoke carpentry.</div>
-        </a>
-    </div>
-    <div style="text-align:center; margin-top:44px;">
-      <a href="Services.html" style="display:inline-block; border:2px solid oklch(0.42 0.09 152); color:oklch(0.42 0.09 152); padding:13px 30px; border-radius:4px; font-weight:600; font-size:15px;">See All Services</a>
-    </div>
-  </div>
-
-  <div style="background:#fff; padding:90px 48px; border-top:1px solid #e8e1d6;">
-    <div style="max-width:1200px; margin:0 auto;">
-      <div style="text-align:center; margin-bottom:52px;">
-        <div style="font-family:'Zilla Slab',serif; font-size:32px; font-weight:700;">What Our Customers Say</div>
-        <div style="color:#5a544d; font-size:16px; margin-top:10px;">69 reviews on Checkatrade &middot; verified by real customers</div>
-      </div>
-      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:26px;">
-        <div style="background:#faf7f2; border:1px solid #e8e1d6; border-radius:8px; padding:30px;">
-            <div style="color:oklch(0.58 0.13 45); font-weight:700; font-size:14px; margin-bottom:12px;">10/10 &middot; Extensions / Conversions</div>
-            <div style="font-family:'Zilla Slab',serif; font-weight:600; font-size:17px; margin-bottom:10px;">Ceiling plastering and painting</div>
-            <div style="font-size:14.5px; line-height:1.65; color:#4a443e; margin-bottom:16px;">Clean job, reliable professionals, highly recommended.</div>
-            <div style="font-size:13px; color:#8a8279;">Job location: BR1</div>
-          </div>
-        <div style="background:#faf7f2; border:1px solid #e8e1d6; border-radius:8px; padding:30px;">
-            <div style="color:oklch(0.58 0.13 45); font-weight:700; font-size:14px; margin-bottom:12px;">10/10 &middot; Dormer / Roof Windows</div>
-            <div style="font-family:'Zilla Slab',serif; font-weight:600; font-size:17px; margin-bottom:10px;">Skylights and roof leak repair</div>
-            <div style="font-size:14.5px; line-height:1.65; color:#4a443e; margin-bottom:16px;">Clean and efficient repair work on my extension roof and skylights. Clear communication throughout.</div>
-            <div style="font-size:13px; color:#8a8279;">Job location: BR1</div>
-          </div>
-        <div style="background:#faf7f2; border:1px solid #e8e1d6; border-radius:8px; padding:30px;">
-            <div style="color:oklch(0.58 0.13 45); font-weight:700; font-size:14px; margin-bottom:12px;">10/10 &middot; Roofing Repairs</div>
-            <div style="font-family:'Zilla Slab',serif; font-weight:600; font-size:17px; margin-bottom:10px;">New UPVC fascia, soffit and guttering</div>
-            <div style="font-size:14.5px; line-height:1.65; color:#4a443e; margin-bottom:16px;">Excellent job, left the area clean and tidy, courteous throughout. Would not hesitate to recommend.</div>
-            <div style="font-size:13px; color:#8a8279;">Job location: SE9</div>
-          </div>
-      </div>
-      <div style="text-align:center; margin-top:40px;">
-        <a href="Reviews.html" style="display:inline-block; background:oklch(0.42 0.09 152); color:#fff; padding:13px 30px; border-radius:4px; font-weight:600; font-size:15px;">Read All Reviews</a>
-      </div>
-    </div>
-  </div>
-
-  <div style="position:relative; padding:80px 48px; overflow:hidden;">
-    <img src="assets/hallway-bifold-garden.png" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;"/>
-    <div style="position:absolute; inset:0; background:rgba(20,17,14,0.72); pointer-events:none;"></div>
-    <div style="position:relative; text-align:center; color:#fff; display:flex; flex-direction:column; align-items:center; gap:16px;">
-      <div style="font-family:'Zilla Slab',serif; font-size:30px; font-weight:700;">Looking for a reliable builder in Bromley?</div>
-      <div style="font-size:17px; opacity:0.9;">Get a free, no-obligation quote from Step &amp; Co today.</div>
-      <div style="display:flex; gap:16px; margin-top:10px;">
-        <a href="Contact.html" style="background:oklch(0.42 0.09 152); color:#fff; padding:15px 32px; border-radius:4px; font-weight:600; font-size:16px;">Request a Quote</a>
-      </div>
-    </div>
-  </div>
-
-  <footer style="background:#211d1a; color:#d8d2c9; padding:64px 48px 28px;">
-    <div style="max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1.2fr 1fr 1fr 1fr; gap:40px; padding-bottom:40px; border-bottom:1px solid #3a352f;">
-      <div>
-        <div style="font-family:'Zilla Slab',serif; font-size:20px; font-weight:700; color:#fff; margin-bottom:14px;">STEP &amp; CO</div>
-        <div style="font-size:14.5px; line-height:1.7; color:#a89f93;">Full-service building and roofing company serving Bromley, Kent and South East London. Domestic &amp; commercial work, free estimates, insurance work undertaken.</div>
-      </div>
-      <div>
-        <div style="font-weight:700; color:#fff; margin-bottom:16px; font-size:15px;">Quick Links</div>
-        <div style="display:flex; flex-direction:column; gap:10px; font-size:14.5px;">
-          <a href="index.html" style="color:#a89f93;">Home</a>
-          <a href="Services.html" style="color:#a89f93;">Services</a>
-          <a href="Portfolio.html" style="color:#a89f93;">Portfolio</a>
-          <a href="Reviews.html" style="color:#a89f93;">Reviews</a>
-          <a href="Contact.html" style="color:#a89f93;">Contact</a>
-        </div>
-      </div>
-      <div>
-        <div style="font-weight:700; color:#fff; margin-bottom:16px; font-size:15px;">Services</div>
-        <div style="display:flex; flex-direction:column; gap:10px; font-size:14.5px;">
-          <a href="Service-Roofing.html" style="color:#a89f93;">Roofing</a>
-          <a href="Service-Extensions.html" style="color:#a89f93;">Extensions &amp; New Builds</a>
-          <a href="Service-General-Building.html" style="color:#a89f93;">General Building</a>
-          <a href="Service-Refurbishments.html" style="color:#a89f93;">Refurbishments</a>
-        </div>
-      </div>
-      <div>
-        <div style="font-weight:700; color:#fff; margin-bottom:16px; font-size:15px;">Contact</div>
-        <div style="display:flex; flex-direction:column; gap:10px; font-size:14.5px; color:#a89f93;">
-          <div>Bromley, Kent</div>
-          <a href="tel:07307218723" style="color:#a89f93;">07307 218723</a>
-          <a href="mailto:stepandcoltd@gmail.com" style="color:#a89f93;">stepandcoltd@gmail.com</a>
-        </div>
-      </div>
-    </div>
-    <div style="max-width:1200px; margin:0 auto; padding-top:24px; font-size:13px; color:#8a8279; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-      <div>&copy; 2026 Step &amp; Co. All rights reserved. &middot; <a href="Privacy-Policy.html" style="color:#8a8279; text-decoration:underline;">Privacy Policy</a> &middot; <a href="Cookie-Policy.html" style="color:#8a8279; text-decoration:underline;">Cookie Policy</a></div>
-      <div>Builder &middot; Roofing &middot; Bromley, Kent</div>
-    </div>
-    <div style="max-width:1200px; margin:0 auto; padding-top:14px; text-align:center; font-size:12px; color:#655f58;">
-      Site by <a href="https://www.jwcperformance.co.uk" target="_blank" rel="noopener" style="color:#655f58; text-decoration:underline;">JWC Performance</a>
-    </div>
-  </footer>
-
+<div id="cookieBanner" class="cookie" role="dialog" aria-label="Cookie consent" hidden>
+  <p>We use cookies to understand how visitors use this site, via Google Analytics. You can accept or decline below. See our <a href="/cookie-policy/">cookie policy</a>.</p>
+  <div class="cookie__btns"><button id="cookieDecline" type="button" class="btn btn--ghost-light btn--sm">Decline</button><button id="cookieAccept" type="button" class="btn btn--primary btn--sm">Accept</button></div>
 </div>
+<script src="/assets/main.js" defer></script>
 </body>
 </html>
