@@ -320,21 +320,18 @@ const add = (p) => { pages.push(p); write(p.path.replace(/^\//, '') + 'index.htm
   const [lead, ...rest] = featured;
   const work = ['kitchen-teal-skylight', 'exterior-extension', 'roof-repair-workman', 'bathroom-green-fitout', 'hallway-bifold-garden', 'roof-pitched'];
   const body = `
-<section class="hero hero--home"><div class="wrap hero__row">
-  <div class="hero__copy">
-    <p class="chip"><span class="dot"></span>Checkatrade member for 10 years</p>
-    <h1>Builders and roofers in Bromley</h1>
-    <p class="hero__lead">Extensions, refurbishments, general building and roofing, done by one local team. Clear written quotes, tidy sites and regular updates.</p>
-    ${heroBtns()}
-    <ul class="hero__ticks"><li>${ICON.check}<span>Free estimates</span></li><li>${ICON.check}<span>Domestic and commercial</span></li><li>${ICON.check}<span>Insurance work undertaken</span></li>${SITE.showFmb ? `<li>${ICON.check}<span>FMB member</span></li>` : ''}</ul>
+<section class="hero hero--home hero--bg">
+  <div class="hero__bg">${pic('exterior-extension', { lazy: false, sizes: '100vw' })}<span class="hero__shade"></span></div>
+  <div class="wrap hero__row">
+    <div class="hero__copy">
+      <p class="chip"><span class="dot"></span>Checkatrade member for 10 years</p>
+      <h1>Builders and roofers in Bromley</h1>
+      <p class="hero__lead">Extensions, refurbishments, general building and roofing, done by one local team. Clear written quotes, tidy sites and regular updates.</p>
+      ${heroBtns()}
+      <ul class="hero__ticks"><li>${ICON.check}<span>Free estimates</span></li><li>${ICON.check}<span>Domestic and commercial</span></li><li>${ICON.check}<span>Insurance work undertaken</span></li>${SITE.showFmb ? `<li>${ICON.check}<span>FMB member</span></li>` : ''}</ul>
+    </div>
   </div>
-  <div class="collage" aria-label="Recent projects">
-    <figure class="collage__a">${pic('kitchen-teal-skylight', { lazy: false, sizes: '(min-width: 900px) 360px, 70vw' })}</figure>
-    <figure class="collage__b">${pic('exterior-extension', { lazy: false, sizes: '(min-width: 900px) 220px, 40vw' })}</figure>
-    <figure class="collage__c">${pic('roof-repair-workman', { lazy: false, sizes: '(min-width: 900px) 260px, 50vw' })}</figure>
-    <div class="collage__badge"><b>${REVIEW_TOTAL}</b><span>Checkatrade reviews</span></div>
-  </div>
-</div></section>
+</section>
 ${statsBand()}
 
 <section id="services" class="section" aria-labelledby="svc-h"><div class="wrap">
