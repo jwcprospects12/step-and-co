@@ -16,7 +16,7 @@ export const SITE = {
   gtmId: 'GTM-M6R773H4',        // carried over from the old site (Consent Mode v2 + cookie banner kept)
   formEndpoint: 'https://formspree.io/f/xojgrdqd', // carried over from the old site
   showFmb: true,                // existing site claims FMB membership; Checkatrade lists it as self-certified
-  pmlNote: '',                  // optional line explaining older "PML Construction" reviews
+  pmlNote: 'Some reviews mention PML Construction. That is the name Patrick Steppel traded under before Step & Co.', // explains older reviews
   hours: '',                    // old site had a placeholder here; add real hours to show them
   builtBy: 'JWC Performance',
 };

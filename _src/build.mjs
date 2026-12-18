@@ -125,6 +125,7 @@ function reviewsBlock(list, heading, sub) {
     <h2 id="rv-h">${esc(heading)}</h2>
     ${sub ? `<p class="lead">${sub}</p>` : ''}
     <div class="grid grid--3">${list.map((r) => reviewCard(r)).join('')}</div>
+    ${SITE.pmlNote && list.some((r) => /PML/.test(r.x)) ? `<p class="small center">${esc(SITE.pmlNote)}</p>` : ''}
     <p class="center"><a class="btn btn--ghost" href="/reviews/">Read all ${REVIEW_TOTAL} reviews ${ICON.arrow}</a></p>
   </div>
 </section>`;
@@ -148,6 +149,7 @@ function businessSchema() {
     areaServed: AREAS.map((a) => ({ '@type': 'City', name: a.name })),
     founder: { '@type': 'Person', name: SITE.owner },
     sameAs: [SITE.checkatradeUrl],
+    ...(SITE.showFmb ? { memberOf: { '@type': 'Organization', name: 'Federation of Master Builders', url: 'https://www.fmb.org.uk/' } } : {}),
     knowsAbout: PILLARS.map((p) => p.name),
   };
 }
@@ -185,6 +187,7 @@ function footer() {
       <p class="footer__brand"><img src="/assets/img/logo-56.png" alt="" width="44" height="44"><span>STEP <i>&amp;</i> CO</span></p>
       <p>Builders and roofers in Bromley, Kent and South East London. Domestic and commercial work, free estimates, insurance work undertaken.</p>
       <p><a href="tel:${SITE.phoneTel}">${SITE.phone}</a><br><a href="mailto:${SITE.email}">${SITE.email}</a></p>
+      ${SITE.showFmb ? '<p class="fmb">Member of the Federation of Master Builders</p>' : ''}
       <p class="small">${esc(SITE.legalName)}${SITE.companyNumber ? ` · Company no. ${esc(SITE.companyNumber)}` : ''} · VAT registered</p>
     </div>
     <div><p class="footer__h">Services</p><ul>${PILLARS.map((p) => `<li><a href="/${p.slug}/">${esc(p.name)}</a></li>`).join('')}<li><a href="/roofing/flat-roofs/">Flat roofs</a></li><li><a href="/construction/loft-conversions/">Loft conversions</a></li></ul></div>
@@ -323,7 +326,7 @@ const add = (p) => { pages.push(p); write(p.path.replace(/^\//, '') + 'index.htm
     <h1>Builders and roofers in Bromley</h1>
     <p class="hero__lead">Extensions, refurbishments, general building and roofing, done by one local team. Clear written quotes, tidy sites and regular updates.</p>
     ${heroBtns()}
-    <ul class="hero__ticks"><li>${ICON.check}<span>Free estimates</span></li><li>${ICON.check}<span>Domestic and commercial</span></li><li>${ICON.check}<span>Insurance work undertaken</span></li></ul>
+    <ul class="hero__ticks"><li>${ICON.check}<span>Free estimates</span></li><li>${ICON.check}<span>Domestic and commercial</span></li><li>${ICON.check}<span>Insurance work undertaken</span></li>${SITE.showFmb ? `<li>${ICON.check}<span>FMB member</span></li>` : ''}</ul>
   </div>
   <div class="collage" aria-label="Recent projects">
     <figure class="collage__a">${pic('kitchen-teal-skylight', { lazy: false, sizes: '(min-width: 900px) 360px, 70vw' })}</figure>
@@ -356,6 +359,7 @@ ${statsBand()}
       <li>${ICON.check}<span>Small jobs welcome as well as big projects</span></li>
       <li>${ICON.check}<span>Domestic and commercial work, and insurance work</span></li>
       <li>${ICON.check}<span>A tidy site and a snag check at the end</span></li>
+      ${SITE.showFmb ? `<li>${ICON.check}<span>Member of the Federation of Master Builders</span></li>` : ''}
     </ul>
     <p><a class="btn btn--primary" href="/about/">More about us</a></p>
   </div>
@@ -517,7 +521,7 @@ add({
   body: `
 <section class="hero hero--page"><div class="wrap"><p class="eyebrow">Reviews</p><h1>Customer reviews</h1>
 <p class="hero__lead">All ${REVIEW_TOTAL} reviews from our Checkatrade profile, shown in full and in date order. ${REVIEW_9PLUS} scored 9 out of 10 or higher. We have left in the ones that were not perfect, with our replies.</p>
-${SITE.pmlNote ? `<p class="small">${esc(SITE.pmlNote)}</p>` : ''}
+${SITE.pmlNote ? `<p class="hero__lead">${esc(SITE.pmlNote)}</p>` : ''}
 <p><a class="btn btn--ghost" href="${SITE.checkatradeUrl}/reviews" target="_blank" rel="noopener">View on Checkatrade</a></p></div></section>
 <section class="section"><div class="wrap">
   <div class="filters" role="group" aria-label="Filter reviews">
@@ -541,6 +545,7 @@ ${pageHero({ eyebrow: 'About us', h1: 'About Step & Co', lead: `We are a buildin
 <section class="section"><div class="wrap narrow">
   <h2>Who we are</h2>
   <p>Step &amp; Co is a full-service building and roofing company. We work in Bromley, Kent and South East London for homeowners, landlords and businesses. We do extensions, refurbishments, general building and roofing.</p>
+  <p>Before Step &amp; Co, Patrick traded as PML Construction, and some of our older reviews use that name.</p>
   <p>We have been a Checkatrade member since February 2016. ${REVIEW_TOTAL} customers have left a review there, and ${REVIEW_9PLUS} of them scored us 9 out of 10 or higher.</p>
   <h2>What customers notice</h2>
   <p>When we read through our reviews, the same things come up again and again: we answer quickly, we explain the work clearly, we keep the site tidy, and we come back to fix snags without a fuss.</p>
@@ -592,6 +597,7 @@ ${pageHero({ eyebrow: 'Contact', h1: 'Request a free quote', lead: 'Tell us abou
       <li>${ICON.check}<span>£1,000 Checkatrade guarantee*</span></li>
       <li>${ICON.check}<span>10 years on Checkatrade, ${REVIEW_TOTAL} reviews</span></li>
       <li>${ICON.check}<span>Free estimates, insurance work undertaken</span></li>
+      ${SITE.showFmb ? `<li>${ICON.check}<span>Federation of Master Builders member</span></li>` : ''}
     </ul>
     <p class="small">*Terms and conditions apply.</p>
   </div>
