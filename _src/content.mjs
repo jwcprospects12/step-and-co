@@ -422,3 +422,32 @@ export const PROCESS = [
   ['We do the work', 'You get a start date and regular updates. Changes are agreed in writing first.'],
   ['We tidy up and check', 'We clear the site, go through the job with you and fix any snags straight away.'],
 ];
+
+// ---------- SEO copy layer (see seo-*.mjs) ----------
+import { PILLAR_SEO } from './seo-pillars.mjs';
+import { SERVICE_SEO, NEW_SERVICES, NEW_SERVICES_2 } from './seo-services.mjs';
+import { AREA_SEO, NEW_AREAS } from './seo-areas.mjs';
+export { GUIDES } from './seo-guides.mjs';
+
+for (const p of PILLARS) Object.assign(p, PILLAR_SEO[p.slug] || {});
+for (const s of SERVICES) Object.assign(s, SERVICE_SEO[s.slug] || {});
+// Insert new services after the last service of the same pillar.
+for (const n of [...NEW_SERVICES, ...NEW_SERVICES_2]) {
+  let idx = -1;
+  SERVICES.forEach((s, i) => { if (s.parent === n.parent) idx = i; });
+  SERVICES.splice(idx + 1, 0, n);
+}
+for (const a of AREAS) Object.assign(a, AREA_SEO[a.slug] || {});
+AREAS.push(...NEW_AREAS);
+
+export const HOME_FAQS_SEO = [
+  ['Who are the best builders in Bromley?', 'We will let our customers answer that. We have 69 reviews on Checkatrade, and 62 of them scored 9 out of 10 or higher. We show every review in full on our [reviews page](/reviews/), including the ones that were not perfect.'],
+  ['What areas do you cover?', 'We are based in Bromley and work across Bromley, Orpington, Beckenham, Chislehurst, Sidcup, West Wickham, Croydon, Eltham, Bexleyheath, Dartford, Sevenoaks and nearby parts of Kent and South East London.'],
+  ['Do you give free quotes?', 'Yes. We offer free estimates. We visit, survey the job and send you a written quote.'],
+  ['Do you do small jobs as well as big projects?', 'Yes. We do small repairs, roof leaks and plastering as well as extensions and full refurbishments.'],
+  ['Are you builders and roofers?', 'Yes, both. That means the roof, the structure and the finishing can be done by one team, which suits loft conversions, extensions and insurance repairs.'],
+  ['What if a job needs a specialist?', 'We bring in the right specialist and manage them, so you still deal with one company.'],
+  ['Are you on Checkatrade?', 'Yes. We have been on Checkatrade since February 2016 and have 69 reviews there. Checkatrade members get a £1,000 guarantee, subject to their terms.'],
+  ['Do you do commercial work?', 'Yes. We work for homeowners, landlords and businesses, and we take on insurance work.'],
+];
+HOME_FAQS.splice(0, HOME_FAQS.length, ...HOME_FAQS_SEO);

@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import { SITE, PILLARS, SERVICES, AREAS, HOME_FAQS, PROCESS } from './content.mjs';
+import { SITE, PILLARS, SERVICES, AREAS, HOME_FAQS, PROCESS, GUIDES } from './content.mjs';
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const OUT = path.resolve(ROOT, '..');
@@ -15,7 +15,7 @@ const reviews = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/reviews.json'),
 
 // ---------- clean generated output (never touches CNAME, favicons, _src, .git) ----------
 const OWNED = ['construction', 'refurbishment', 'building', 'roofing', 'areas', 'services', 'reviews', 'projects', 'about', 'contact',
-  'privacy-policy', 'cookie-policy', 'assets/img', 'assets/fonts'];
+  'privacy-policy', 'cookie-policy', 'guides', 'assets/img', 'assets/fonts'];
 for (const d of OWNED) fs.rmSync(path.join(OUT, d), { recursive: true, force: true });
 for (const f of ['index.html', '404.html', 'thank-you.html', 'sitemap.xml', 'robots.txt', 'assets/style.css', 'assets/main.js', 'assets/logo.svg']) {
   fs.rmSync(path.join(OUT, f), { force: true });
@@ -25,6 +25,12 @@ for (const f of ['index.html', '404.html', 'thank-you.html', 'sitemap.xml', 'rob
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fmtDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const url = (p) => SITE.domain + p;
+const rich = (t = '') => esc(t).replace(/\[([^\]]+)\]\((\/[^)]*)\)/g, '<a href="$2">$1</a>');
+const plain = (t = '') => String(t).replace(/\[([^\]]+)\]\((\/[^)]*)\)/g, '$1');
+const sectionsBlock = (secs = [], alt = false) => secs.map(([h, blocks], i) => `<section class="section${(i + (alt ? 1 : 0)) % 2 ? ' section--sand' : ''}"><div class="wrap narrow prose">
+  <h2>${esc(h)}</h2>
+  ${blocks.map((b) => Array.isArray(b) ? `<ul class="ticks">${b.map((t) => `<li>${ICON.check}<span>${rich(t)}</span></li>`).join('')}</ul>` : `<p>${rich(b)}</p>`).join('\n  ')}
+</div></section>`).join('\n');
 const pillarBy = (slug) => PILLARS.find((p) => p.slug === slug);
 const svcPath = (s) => `/${s.parent}/${s.slug}/`;
 const firstSentence = (t) => t.split('. ')[0].replace(/\.$/, '') + '.';
@@ -75,7 +81,7 @@ const PAGE_PHOTO = {
   refurbishment: 'kitchen-teal-skylight', 'full-house-refurbishment': 'hallway-radiator', 'kitchen-refurbishment': 'kitchen-teal-skylight', 'bathroom-refurbishment': 'bathroom-green-fitout',
   building: 'hallway-radiator-cover', 'general-building': 'hallway-radiator-cover', 'structural-alterations': 'hallway-bifold-garden',
   roofing: 'roof-repair-workman', 'flat-roofs': 'roof-repair-workman', 'pitched-roof-repairs': 'roof-pitched', 'roof-replacement': 'roof-flat',
-  'fascias-soffits-guttering': 'roof-pitched', 'chimney-and-leadwork': 'roof-flat', 'roof-windows-and-skylights': 'kitchen-teal-skylight',
+  'fascias-soffits-guttering': 'roof-pitched', 'kitchen-extensions': 'kitchen-teal-skylight', decorating: 'hallway-radiator', carpentry: 'hallway-radiator-cover', 'roof-leak-repair': 'roof-repair-workman', 'gutter-repairs': 'roof-pitched', 'damp-proofing': 'hallway-radiator-cover', conservatories: 'exterior-extension', 'garden-rooms': 'hallway-bifold-garden', 'planning-architects-party-walls': 'kitchen-progress', scaffolding: 'roof-flat', 'skip-hire-and-clearance': 'kitchen-progress', 'loft-conversions': 'roof-pitched', 'garage-conversions': 'hallway-bifold-garden', 'new-builds': 'exterior-extension', plastering: 'hallway-radiator', 'brickwork-and-rendering': 'exterior-extension', 'insurance-repairs': 'roof-repair-workman', 'period-property-restoration': 'roof-flat', 'chimney-and-leadwork': 'roof-flat', 'roof-windows-and-skylights': 'kitchen-teal-skylight',
 };
 
 const ICON = {
@@ -154,7 +160,7 @@ function businessSchema() {
   };
 }
 const breadcrumbSchema = (crumbs) => ({ '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c[0], item: url(c[1]) })) });
-const faqSchema = (faqs) => ({ '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+const faqSchema = (faqs) => ({ '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) });
 
 // ---------- layout ----------
 function nav() {
@@ -172,6 +178,7 @@ function nav() {
         <li><a href="/projects/">Projects</a></li>
         <li><a href="/reviews/">Reviews</a></li>
         <li><a href="/areas/">Areas</a></li>
+        <li><a href="/guides/">Guides</a></li>
         <li><a href="/about/">About</a></li>
         <li><a href="/contact/">Contact</a></li>
       </ul>
@@ -190,10 +197,10 @@ function footer() {
       ${SITE.showFmb ? '<p class="fmb">Member of the Federation of Master Builders</p>' : ''}
       <p class="small">${esc(SITE.legalName)}${SITE.companyNumber ? ` · Company no. ${esc(SITE.companyNumber)}` : ''} · VAT registered</p>
     </div>
-    <div><p class="footer__h">Services</p><ul>${PILLARS.map((p) => `<li><a href="/${p.slug}/">${esc(p.name)}</a></li>`).join('')}<li><a href="/roofing/flat-roofs/">Flat roofs</a></li><li><a href="/construction/loft-conversions/">Loft conversions</a></li></ul></div>
+    <div><p class="footer__h">Services</p><ul>${PILLARS.map((p) => `<li><a href="/${p.slug}/">${esc(p.name)}</a></li>`).join('')}<li><a href="/roofing/flat-roofs/">Flat roofs</a></li><li><a href="/construction/loft-conversions/">Loft conversions</a></li><li><a href="/guides/">Guides</a></li></ul></div>
     <div><p class="footer__h">Areas</p><ul>${AREAS.map((a) => `<li><a href="/areas/${a.slug}/">${esc(a.name)}</a></li>`).join('')}</ul></div>
     <div><p class="footer__h">Company</p><ul>
-      <li><a href="/projects/">Projects</a></li><li><a href="/reviews/">Reviews</a></li><li><a href="/about/">About us</a></li><li><a href="/contact/">Contact</a></li>
+      <li><a href="/projects/">Projects</a></li><li><a href="/reviews/">Reviews</a></li><li><a href="/guides/">Guides</a></li><li><a href="/about/">About us</a></li><li><a href="/contact/">Contact</a></li>
       <li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li>
       <li><button type="button" class="linklike" data-cookie-settings>Cookie settings</button></li>
       <li><a href="${SITE.checkatradeUrl}" rel="noopener" target="_blank">Checkatrade profile</a></li></ul></div>
@@ -286,7 +293,7 @@ const statsBand = () => `<section class="stats" aria-label="Step &amp; Co at a g
 </div><p class="wrap small stats__note">*Checkatrade guarantee: terms and conditions apply.</p></section>`;
 const faqBlock = (faqs, h = 'Common questions') => `<section class="section" aria-labelledby="faq-h"><div class="wrap narrow">
   <h2 id="faq-h">${esc(h)}</h2>
-  ${faqs.map(([q, a]) => `<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
+  ${faqs.map(([q, a]) => `<details class="faq"><summary>${esc(q)}</summary><p>${rich(a)}</p></details>`).join('')}
 </div></section>`;
 const processBlock = () => `<section class="section section--sand" aria-labelledby="proc-h"><div class="wrap">
   <h2 id="proc-h">How it works</h2>
@@ -378,6 +385,14 @@ ${statsBand()}
 </div></section>
 ${processBlock()}
 
+<section class="section" aria-labelledby="g-h"><div class="wrap narrow prose">
+  <h2 id="g-h">Local builders and roofers in Bromley</h2>
+  <p>Step &amp; Co is a building and roofing company based in Bromley. We are the <a href="/building/general-building/">builders</a> people call for <a href="/construction/house-extensions/">house extensions</a>, <a href="/construction/loft-conversions/">loft conversions</a>, <a href="/refurbishment/kitchen-refurbishment/">kitchen fitting</a> and <a href="/refurbishment/bathroom-refurbishment/">bathroom refurbishment</a>. We are also the <a href="/roofing/">roofers</a> they call for <a href="/roofing/roof-leak-repair/">roof leaks</a>, <a href="/roofing/flat-roofs/">flat roofs</a>, <a href="/roofing/roof-replacement/">new roofs</a> and <a href="/roofing/gutter-repairs/">gutter repairs</a>.</p>
+  <p>We work in Bromley, Orpington, Beckenham, Chislehurst, Sidcup, West Wickham, Croydon and across South East London and the Kent border. If a job needs a specialist, we bring one in and manage them, so you deal with one company.</p>
+  <h3>Helpful guides</h3>
+  <ul class="ticks">${GUIDES.map((g) => `<li>${ICON.check}<span><a href="/guides/${g.slug}/">${esc(g.h1)}</a></span></li>`).join('')}</ul>
+</div></section>
+
 <section class="section" aria-labelledby="area-h"><div class="wrap">
   <h2 id="area-h">Areas we cover</h2>
   <p class="lead">We are based in Bromley and work across South East London and the Kent border.</p>
@@ -387,8 +402,8 @@ ${processBlock()}
 ${faqBlock(HOME_FAQS)}
 ${ctaBand()}`;
   add({
-    path: '/', title: 'Builders & Roofers in Bromley, Kent | Step & Co',
-    desc: 'Local builders and roofers in Bromley, Kent and South East London. Extensions, refurbishments, roofing and building. 10 years on Checkatrade. Free quotes.',
+    path: '/', title: 'Builders in Bromley | Roofers & Building | Step & Co',
+    desc: 'Local builders and roofers in Bromley, Kent. House extensions, loft conversions, roofing, kitchens and general building. 10 years on Checkatrade. Free quotes.',
     body, schema: [faqSchema(HOME_FAQS)],
   });
 })();
@@ -415,7 +430,8 @@ ${pageHero({ eyebrow: p.name, h1: p.h1, lead: p.intro, photo: PAGE_PHOTO[p.slug]
   <h2 id="sub-h">${esc(p.name)} services</h2>
   <div class="grid grid--3">${subs.map((s) => card(svcPath(s), s.name, firstSentence(s.intro), PAGE_PHOTO[s.slug])).join('')}</div>
 </div></section>
-<section class="section section--sand"><div class="wrap narrow">
+${sectionsBlock(p.sections, true)}
+<section class="section"><div class="wrap narrow">
   <h2>Why customers use us for ${esc(p.name.toLowerCase())}</h2>
   <p>${esc(p.why)}</p>
   ${areasLinks()}
@@ -454,6 +470,7 @@ ${pageHero({ eyebrow: p.name, eyebrowHref: `/${p.slug}/`, h1: s.h1, lead: s.intr
     <p class="small">Or call <a href="tel:${SITE.phoneTel}">${SITE.phone}</a></p>
   </div>
 </div></section>
+${sectionsBlock(s.sections, true)}
 ${reviewsBlock(revs, 'What customers say about this work', '')}
 ${processBlock()}
 ${faqBlock(s.faqs)}
@@ -478,33 +495,35 @@ ${ctaBand()}`;
 <section class="section"><div class="wrap"><div class="grid grid--3">
 ${AREAS.map((a) => card(`/areas/${a.slug}/`, `Builders and roofers in ${a.name}`, a.blurb, null, a.name)).join('')}
 </div></div></section>${ctaBand()}`;
-  add({ path: '/areas/', title: 'Areas We Cover | Builders & Roofers | Step & Co', desc: 'Step & Co covers Bromley, Orpington, Chislehurst, Sidcup, Beckenham, Eltham, Dartford and Sevenoaks. Local builders and roofers.', body: idx, crumbs: [['Home', '/'], ['Areas', '/areas/']] });
+  add({ path: '/areas/', title: 'Areas We Cover | Builders & Roofers | Step & Co', desc: 'Step & Co covers Bromley, Orpington, Beckenham, Chislehurst, Sidcup, Croydon, West Wickham, Eltham, Bexleyheath, Dartford and Sevenoaks.', body: idx, crumbs: [['Home', '/'], ['Areas', '/areas/']] });
 
   for (const a of AREAS) {
     const local = reviews.filter((r) => a.pc.includes(r.l) && r.x.length > 40);
     const useLocal = local.length >= 1;
     const list = (useLocal ? local : reviews.filter((r) => ['BR1', 'BR2'].includes(r.l) && r.x.length > 60)).slice(0, 3);
     const faqs = [
-      [`Do you cover ${a.name}?`, `Yes. We are based in Bromley and work in ${a.name} regularly. Call ${SITE.phone} or send us a message to book a free visit.`],
+      [`Do you cover ${a.name}?`, `Yes. We are based in Bromley and work in ${a.name} and nearby. Call ${SITE.phone} or send us a message to book a free visit.`],
+      [`Are you local builders and roofers to ${a.name}?`, `We are based in Bromley and travel to ${a.name} for survey visits and jobs. Customers tell us we reply quickly and keep sites tidy.`],
       [`What jobs do you do in ${a.name}?`, 'We do construction, refurbishment, general building and roofing. That includes extensions, loft conversions, kitchens and bathrooms, plastering, roof repairs, flat roofs, gutters and chimneys.'],
     ];
     const body = `
 ${pageHero({ eyebrow: 'Areas', eyebrowHref: '/areas/', h1: `Builders and roofers in ${a.name}`, lead: `${a.blurb} We handle construction, refurbishment, building and roofing, with free written quotes.` })}
-<section class="section"><div class="wrap narrow">
+<section class="section"><div class="wrap narrow prose">
   <h2>Building and roofing in ${esc(a.name)}</h2>
   <p>${esc(a.homes)}</p>
   <h3>Services in ${esc(a.name)}</h3>
   <ul class="ticks">${PILLARS.map((p) => `<li>${ICON.check}<span><a href="/${p.slug}/">${esc(p.name)}</a>: ${esc(firstSentence(p.desc))}</span></li>`).join('')}</ul>
   <p>Popular jobs: <a href="/construction/house-extensions/">house extensions</a>, <a href="/roofing/pitched-roof-repairs/">roof repairs</a>, <a href="/roofing/flat-roofs/">flat roofs</a>, <a href="/construction/loft-conversions/">loft conversions</a> and <a href="/refurbishment/kitchen-refurbishment/">kitchen refurbishments</a>.</p>
 </div></section>
+${sectionsBlock(a.extra, true)}
 ${reviewsBlock(list, useLocal ? `Reviews from ${a.name} postcodes` : 'Reviews from nearby postcodes', useLocal ? '' : `We have not had a review from ${esc(a.name)} itself on Checkatrade yet. These are from customers close by.`)}
 ${faqBlock(faqs)}
 <section class="section section--sand"><div class="wrap narrow"><h2>Other areas</h2><ul class="chips">${AREAS.filter((x) => x.slug !== a.slug).map((x) => `<li><a href="/areas/${x.slug}/">${esc(x.name)}</a></li>`).join('')}</ul></div></section>
 ${ctaBand()}`;
     add({
       path: `/areas/${a.slug}/`,
-      title: `Builders & Roofers in ${a.name} (${a.pc.slice(0, 2).join(', ')}) | Step & Co`,
-      desc: `Local builders and roofers serving ${a.name}. Extensions, refurbishments, roof repairs and general building. Free written quotes. Call ${SITE.phone}.`,
+      title: a.title || `Builders & Roofers in ${a.name} (${a.pc.slice(0, 2).join(', ')}) | Step & Co`,
+      desc: a.desc || `Local builders and roofers serving ${a.name}. Extensions, refurbishments, roof repairs and general building. Free written quotes. Call ${SITE.phone}.`,
       body, crumbs: [['Home', '/'], ['Areas', '/areas/'], [a.name, `/areas/${a.slug}/`]], schema: [faqSchema(faqs)],
     });
   }
@@ -577,7 +596,7 @@ ${pageHero({ eyebrow: 'Contact', h1: 'Request a free quote', lead: 'Tell us abou
       <div class="field"><label for="f-pc">Postcode</label><input id="f-pc" name="postcode" autocomplete="postal-code"></div>
     </div>
     <div class="field"><label for="f-svc">What do you need help with?</label>
-      <select id="f-svc" name="service"><option>Roofing</option><option>Extension / New Build</option><option>General Building</option><option>Refurbishment</option><option>Kitchen / Bathroom</option><option>Something else</option></select></div>
+      <select id="f-svc" name="service"><option>Roofing</option><option>Extension / Loft / New Build</option><option>General Building</option><option>Refurbishment</option><option>Kitchen / Bathroom</option><option>Damp / Decorating</option><option>Something else</option></select></div>
     <div class="field"><label for="f-msg">Tell us a bit about the job</label><textarea id="f-msg" name="message" rows="5"></textarea></div>
     <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
     <button class="btn btn--primary" type="submit">Send quote request</button>
@@ -615,6 +634,27 @@ ${pageHero({ eyebrow: 'Projects', h1: 'Our recent projects', lead: 'A look at re
 </div></section>`,
 });
 
+// Guides
+(function guides() {
+  const idx = `${pageHero({ eyebrow: 'Guides', h1: 'Building and roofing guides', lead: 'Plain answers to the questions we hear most: costs, planning permission and what to expect.' })}
+<section class="section"><div class="wrap"><div class="grid grid--3">
+${GUIDES.map((g) => card(`/guides/${g.slug}/`, g.h1, firstSentence(g.intro), null, 'Read the guide')).join('')}
+</div></div></section>${ctaBand()}`;
+  add({ path: '/guides/', title: 'Building & Roofing Guides | Costs & Planning | Step & Co', desc: 'Plain-English guides from Bromley builders and roofers: loft conversion, extension and garage conversion costs, planning permission and roof repairs.', body: idx, crumbs: [['Home', '/'], ['Guides', '/guides/']] });
+  for (const g of GUIDES) {
+    const rel = (g.related || []).map((slug) => SERVICES.find((x) => x.slug === slug)).filter(Boolean);
+    const body = `
+${pageHero({ eyebrow: 'Guide', eyebrowHref: '/guides/', h1: g.h1, lead: g.intro })}
+${sectionsBlock(g.sections)}
+${g.sources && g.sources.length ? `<section class="section"><div class="wrap narrow"><h2>Sources</h2><ul class="ticks">${g.sources.map(([t, u]) => `<li>${ICON.check}<span><a href="${u}" rel="noopener" target="_blank">${esc(t)}</a></span></li>`).join('')}</ul></div></section>` : ''}
+${faqBlock(g.faqs)}
+<section class="section section--sand"><div class="wrap narrow"><h2>Related services</h2><ul class="chips">${rel.map((r) => `<li><a href="${svcPath(r)}">${esc(r.name)}</a></li>`).join('')}</ul>${areasLinks()}</div></section>
+${ctaBand('Want a real price for your job?', 'Guides give a rough idea. A visit gives you a proper written quote. Estimates are free.')}`;
+    add({ path: `/guides/${g.slug}/`, title: g.title, desc: g.desc, body, crumbs: [['Home', '/'], ['Guides', '/guides/'], [g.h1, `/guides/${g.slug}/`]],
+      schema: [{ '@type': 'Article', headline: g.h1, description: g.desc, dateModified: TODAY, author: { '@id': ID_BIZ }, publisher: { '@id': ID_BIZ }, mainEntityOfPage: url(`/guides/${g.slug}/`) }, faqSchema(g.faqs)] });
+  }
+})();
+
 // Policies
 const policy = (p, title, h, inner) => add({ path: p, title: `${title} | Step & Co`, desc: `${title} for stepandcoltd.com.`, robots: 'noindex,follow', crumbs: [['Home', '/'], [title, p]], body: `<section class="section"><div class="wrap narrow prose"><h1>${esc(h)}</h1>${inner}</div></section>` });
 policy('/privacy-policy/', 'Privacy Policy', 'Privacy policy', `
@@ -639,7 +679,7 @@ write('404.html', page({ path: '/404.html', title: 'Page not found | Step & Co',
 const REDIRECTS = {
   'Services.html': '/services/', 'Service-Roofing.html': '/roofing/', 'Service-Extensions.html': '/construction/',
   'Service-General-Building.html': '/building/', 'Service-Refurbishments.html': '/refurbishment/',
-  'Service-Kitchens-Bathrooms.html': '/refurbishment/kitchen-refurbishment/', 'Service-Carpentry.html': '/building/general-building/',
+  'Service-Kitchens-Bathrooms.html': '/refurbishment/kitchen-refurbishment/', 'Service-Carpentry.html': '/building/carpentry/',
   'Portfolio.html': '/projects/', 'Reviews.html': '/reviews/', 'Contact.html': '/contact/',
   'Privacy-Policy.html': '/privacy-policy/', 'Cookie-Policy.html': '/cookie-policy/', 'Thank-You.html': '/thank-you.html',
 };
